@@ -1,8 +1,8 @@
 === HDWebmobile Gift Cards ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, gift cards, store credit, coupon, digital products
-Requires at least: 6.9
+Tags: gift card, digital gift card, store credit, gift voucher, e-gift card
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.1
@@ -10,13 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sell digital gift cards redeemed through WooCommerce's own native coupon field -- no custom checkout UI, no file uploads.
+Sell digital gift cards redeemed directly via WooCommerce's native coupon field, featuring partial balance tracking, expiry dates, and Block support.
 
 == Description ==
 
 HDWebmobile Gift Cards turns any simple WooCommerce product into a digital gift card. Flag a product as a gift card, and completing an order for it issues a unique, randomly generated code by email -- one code per unit purchased. Customers redeem a code exactly the way they already redeem a discount coupon: by typing it into WooCommerce's own "Have a coupon?" field at checkout. There is no new redemption screen to learn, and it works on both the classic cart/checkout and the Block Checkout.
-
-Arbitrary file upload is one of the most severe vulnerability classes a store plugin can have. This plugin has zero file-upload surface at all -- every gift card code is generated server-side with PHP's cryptographically secure random_bytes(), never accepted as user-supplied input for the code's value, closing off that entire vulnerability class by construction.
 
 = Key Features =
 * Turn any simple product into a gift card with a single checkbox -- automatically forced virtual, no shipping involved
@@ -29,7 +27,14 @@ Arbitrary file upload is one of the most severe vulnerability classes a store pl
 * Admin can manually issue a gift card of any amount to any email, for customer-service or refund scenarios
 * Zero file-upload surface -- codes are always generated server-side, never accepted as arbitrary input
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Secure codes.** Every gift card code is generated on your server with a cryptographically secure random generator.
+* **Native redemption.** Codes are redeemed through WooCommerce's own coupon field, with the balance tracked by the plugin.
+* **No file uploads anywhere in the plugin.**
+* **Block and classic Checkout.** Gift cards are redeemed through WooCommerce's own coupon field, which both the block-based and the classic Cart and Checkout have.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Fixed value only -- a gift card's value is the product's own price; there is no customer-selectable/variable amount at purchase in this version
 * No separate recipient-delivery flow -- the code is emailed to the purchaser only, with no "send to a friend's email with a gift message" field; the purchaser can forward the email themselves
 * No redemption audit ledger -- only the current balance is stored, not a history of every order that redeemed against a code
@@ -38,13 +43,27 @@ Arbitrary file upload is one of the most severe vulnerability classes a store pl
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-gift-cards/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-gift-cards/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-gift-cards` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > Gift Cards Settings** to optionally set a default expiry period.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. Gift cards are redeemed through WooCommerce's own coupon field, which both the block-based and the classic Cart and Checkout have.
+
+= Will it work with my theme? =
+Gift cards are normal WooCommerce products and codes are entered in the standard coupon field, so it works with classic and block themes.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
